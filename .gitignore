@@ -43,3 +43,6 @@ jest.results.json
 # System files
 .DS_Store
 Thumbs.db
+
+# Vibe session tooling
+.vibe/
