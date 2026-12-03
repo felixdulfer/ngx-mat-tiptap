@@ -3,8 +3,6 @@ import {
   inject,
   signal,
   AfterViewInit,
-  AfterViewChecked,
-  ChangeDetectionStrategy,
 } from '@angular/core';
 import {
   FormGroup,
@@ -37,7 +35,6 @@ const THEME_STORAGE_KEY = 'ngx-mat-tiptap-demo-theme';
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
   standalone: true,
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ReactiveFormsModule,
     JsonPipe,
@@ -53,7 +50,7 @@ const THEME_STORAGE_KEY = 'ngx-mat-tiptap-demo-theme';
     NgxMatTiptapRendererComponent,
   ],
 })
-export class AppComponent implements AfterViewInit, AfterViewChecked {
+export class AppComponent implements AfterViewInit {
   matIconReg = inject(MatIconRegistry);
 
   darkMode = signal(this.getInitialDarkMode());
@@ -148,9 +145,7 @@ export class AppComponent implements AfterViewInit, AfterViewChecked {
   });
 
   constructor() {
-    this.form.valueChanges.subscribe((values) => {
-      console.log('Form values changed:', values);
-    });
+    this.form.get('tiptapContent')?.valueChanges.subscribe(() => this.highlightCode());
   }
 
   ngOnInit(): void {
@@ -178,10 +173,6 @@ export class AppComponent implements AfterViewInit, AfterViewChecked {
   }
 
   ngAfterViewInit(): void {
-    this.highlightCode();
-  }
-
-  ngAfterViewChecked(): void {
     this.highlightCode();
   }
 
@@ -238,18 +229,10 @@ export class AppComponent implements AfterViewInit, AfterViewChecked {
   }
 
   private highlightCode(): void {
-    // Use setTimeout to ensure DOM is ready
-    setTimeout(() => {
-      try {
-        if (typeof Prism !== 'undefined') {
-          Prism.highlightAll();
-          console.log('Prism.js highlighting applied');
-        } else {
-          console.warn('Prism.js not loaded');
-        }
-      } catch (error) {
-        console.error('Error applying syntax highlighting:', error);
-      }
-    }, 100); // Increased timeout for better reliability
+    try {
+      Prism.highlightAll();
+    } catch (error) {
+      console.error('Error applying syntax highlighting:', error);
+    }
   }
 }
