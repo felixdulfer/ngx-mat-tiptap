@@ -229,7 +229,7 @@ describe('NgxMatTiptap', () => {
     expect(mockEditor.destroy).toHaveBeenCalled();
   });
 
-    it('should handle onContainerClick when clicking div element', () => {
+  it('should handle onContainerClick when clicking div element', () => {
     const mockEditor = createMockEditor();
     component.editor = mockEditor;
 
@@ -260,15 +260,6 @@ describe('NgxMatTiptap', () => {
 
     expect(component.touched).toBe(false);
     expect(component.focused).toBe(true);
-  });
-
-  it('should test autoFocusNext and autoFocusPrev methods', () => {
-    const mockControl = {} as any;
-    const mockEvent = {} as KeyboardEvent;
-
-    // These methods are currently empty implementations
-    expect(() => component.autoFocusNext(mockControl, mockEvent)).not.toThrow();
-    expect(() => component.autoFocusPrev(mockControl, mockEvent)).not.toThrow();
   });
 
   it('should test registerOnChange and registerOnTouched', () => {
@@ -319,6 +310,17 @@ describe('NgxMatTiptap', () => {
     component.writeValue(sameValue);
 
     expect(component.value).toEqual(sameValue);
+    expect(mockEditor.commands.setContent).not.toHaveBeenCalled();
+  });
+
+  it('should not call setContent when value is deep-equal but a different object', () => {
+    const mockEditor = createMockEditor({
+      getJSONReturn: { content: [{ type: 'paragraph', content: [] }] },
+    });
+    component.editor = mockEditor;
+
+    component.writeValue({ content: [{ type: 'paragraph', content: [] }] });
+
     expect(mockEditor.commands.setContent).not.toHaveBeenCalled();
   });
 

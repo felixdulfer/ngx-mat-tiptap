@@ -180,6 +180,12 @@ describe('TiptapUtils', () => {
       expect(result).toBe('<div class="my-class"><p>Test content</p></div>');
     });
 
+    it('should escape quotes in the CSS class so it cannot break out of the attribute', () => {
+      const jsonContent = { type: 'doc', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'x' }] }] };
+      const result = renderTiptapContent(jsonContent, 'a" onmouseover="alert(1)');
+      expect(result).toBe('<div class="a&quot; onmouseover=&quot;alert(1)"><p>x</p></div>');
+    });
+
     it('should render content without CSS class', () => {
       const jsonContent = {
         type: 'doc',
