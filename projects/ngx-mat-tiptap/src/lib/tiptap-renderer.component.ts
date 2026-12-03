@@ -3,7 +3,6 @@ import {
   input,
   ViewEncapsulation,
   effect,
-  ChangeDetectionStrategy,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { generateHTMLFromTiptap } from './tiptap-utils';
@@ -54,7 +53,6 @@ import { generateHTMLFromTiptap } from './tiptap-utils';
       font-style: italic;
     }
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 export class NgxMatTiptapRendererComponent {

@@ -9,7 +9,6 @@ import {
   OnInit,
   inject,
   ViewEncapsulation,
-  ChangeDetectionStrategy,
 } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -18,6 +17,7 @@ import { MatFormFieldControl } from '@angular/material/form-field';
 import { Subject } from 'rxjs';
 import { Editor } from '@tiptap/core';
 import StarterKit from '@tiptap/starter-kit';
+import { isTiptapContentEmpty } from './tiptap-utils';
 import { MatDividerModule } from '@angular/material/divider';
 
 @Component({
@@ -25,7 +25,7 @@ import { MatDividerModule } from '@angular/material/divider';
   standalone: true,
   imports: [MatIconModule, MatButtonModule, MatDividerModule],
   template: `
-    <div class="editor-container">
+    <div class="editor-container" (click)="onContainerClick($event)">
       <div
         #editorElement
         [id]="id"
@@ -104,9 +104,6 @@ import { MatDividerModule } from '@angular/material/divider';
       }
     }
 
-    .divider-spacer {
-    }
-
     mat-divider.divider {
       margin: 0.75rem 0 0 0;
       opacity: 0.3;
@@ -173,7 +170,6 @@ import { MatDividerModule } from '@angular/material/divider';
     },
   ],
   encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.Eager,
   host: {
     class: 'ngx-mat-tiptap',
   },
@@ -188,7 +184,6 @@ export class NgxMatTiptap
   placeholderInput = input('');
   requiredInput = input(false);
   disabledInput = input(false);
-  valueInput = input<any>('');
 
   // Injected dependencies
   public ngControl: NgControl | null = null;
@@ -304,14 +299,6 @@ export class NgxMatTiptap
     }
   }
 
-  autoFocusNext(control: NgControl, event: KeyboardEvent): void {
-    // Implementation for auto-focusing next control
-  }
-
-  autoFocusPrev(control: NgControl, event: KeyboardEvent): void {
-    // Implementation for auto-focusing previous control
-  }
-
   setDisabledState(isDisabled: boolean): void {
     this._disabled.set(isDisabled);
     if (this.editor) {
@@ -322,7 +309,10 @@ export class NgxMatTiptap
 
   writeValue(value: any): void {
     this._value.set(value);
-    if (this.editor && value !== this.editor.getJSON()) {
+    if (
+      this.editor &&
+      JSON.stringify(value ?? null) !== JSON.stringify(this.editor.getJSON())
+    ) {
       this.editor.commands.setContent(value || null);
     }
     this.stateChanges.next();
@@ -337,18 +327,7 @@ export class NgxMatTiptap
   }
 
   get empty(): boolean {
-    return (
-      !this.value ||
-      (typeof this.value === 'object' &&
-        (!this.value.content ||
-          (Array.isArray(this.value.content) &&
-            this.value.content.length === 0) ||
-          (Array.isArray(this.value.content) &&
-            this.value.content.length === 1 &&
-            this.value.content[0].type === 'paragraph' &&
-            (!this.value.content[0].content ||
-              this.value.content[0].content.length === 0))))
-    );
+    return isTiptapContentEmpty(this.value);
   }
 
   get shouldLabelFloat(): boolean {

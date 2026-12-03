@@ -93,8 +93,8 @@ export function renderTiptapContent(
     return html;
   }
 
-  // Wrap the HTML in a div with the specified CSS class
-  return `<div class="${cssClass}">${html}</div>`;
+  // Wrap the HTML in a div with the specified CSS class (escape quotes so the class can't break out of the attribute)
+  return `<div class="${cssClass.replace(/"/g, '&quot;')}">${html}</div>`;
 }
 
 /**
