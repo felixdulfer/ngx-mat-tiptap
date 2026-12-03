@@ -11,7 +11,7 @@ export default {
     ],
   },
   transformIgnorePatterns: [
-    'node_modules/(?!(.*\\.mjs$|lodash-es|ng2-charts|@angular/.*))',
+    'node_modules/(?!(.*\\.mjs$|@angular/.*))',
   ],
   snapshotSerializers: [
     'jest-preset-angular/build/serializers/no-ng-attributes',

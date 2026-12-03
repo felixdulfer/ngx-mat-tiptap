@@ -61,6 +61,6 @@ jobs:
 
       # Blocking gate: pnpm audit exits non-zero when any advisory at or
       # above the given level exists. We intentionally fail the job on
-      # NEW critical vulnerabilities.
+      # NEW high-or-worse vulnerabilities.
       - name: Security gate — fail on critical vulnerabilities
-        run: pnpm audit --audit-level=critical
+        run: pnpm audit --audit-level=high
