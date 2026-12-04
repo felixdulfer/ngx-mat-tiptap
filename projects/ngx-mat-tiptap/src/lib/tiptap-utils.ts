@@ -70,7 +70,7 @@ export function generateTextFromTiptap(jsonContent: any): string {
   try {
     return generateText(jsonContent, [StarterKit], {
       blockSeparator: '\n\n',
-    }).replace(/\n\n+/g, '\n');
+    }).replace(/\n{3,}/g, '\n\n');
   } catch (error) {
     console.error('Error generating text from TipTap content:', error);
     return '';
