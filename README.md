@@ -163,7 +163,7 @@ import { NgxMatTiptapRendererComponent } from "@felixdulfer/ngx-mat-tiptap";
 ```
 
 **Important Notes:**
-- The renderer component automatically handles HTML sanitization for security
+- Rendered HTML goes through Angular's built-in `[innerHTML]` sanitization, and the markup is produced by TipTap's `generateHTML`, so only known tags are emitted
 - Use `generateHTMLFromTiptap()` when you need the raw HTML string (e.g., for display in code blocks)
 - Use the renderer component when you want to display the formatted content to users
 - The component includes built-in CSS for proper typography and spacing
@@ -206,8 +206,8 @@ The editor uses TipTap's JSON format for content. The content structure follows 
 
 ## Requirements
 
-- Angular 20.0.0 or 21.0.0 or higher
-- Angular Material 20.0.0 or 21.0.0 or higher
+- Angular 20.x, 21.x, or 22.x
+- Angular Material 20.x, 21.x, or 22.x
 - TipTap Core 3.10.1 or higher
 - TipTap Starter Kit 3.10.1 or higher
 
