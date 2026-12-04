@@ -183,7 +183,6 @@ export class NgxMatTiptap
 
   placeholderInput = input('');
   requiredInput = input(false);
-  disabledInput = input(false);
 
   // Injected dependencies
   public ngControl: NgControl | null = null;
