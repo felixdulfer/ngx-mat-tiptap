@@ -1,4 +1,4 @@
-import { generateHTMLFromTiptap, generateTiptapFromHTML, renderTiptapContent, isTiptapContentEmpty } from './tiptap-utils';
+import { generateHTMLFromTiptap, generateTiptapFromHTML, generateTextFromTiptap, renderTiptapContent, isTiptapContentEmpty } from './tiptap-utils';
 
 describe('TiptapUtils', () => {
   describe('generateHTMLFromTiptap', () => {
@@ -279,6 +279,23 @@ describe('TiptapUtils', () => {
         ]
       };
       expect(isTiptapContentEmpty(content)).toBe(false);
+    });
+  });
+
+  describe('generateTextFromTiptap', () => {
+    it('should separate blocks with a blank line', () => {
+      const jsonContent = {
+        type: 'doc',
+        content: [
+          { type: 'paragraph', content: [{ type: 'text', text: 'First' }] },
+          { type: 'paragraph', content: [{ type: 'text', text: 'Second' }] },
+        ],
+      };
+      expect(generateTextFromTiptap(jsonContent)).toBe('First\n\nSecond');
+    });
+
+    it('should return empty string for null content', () => {
+      expect(generateTextFromTiptap(null)).toBe('');
     });
   });
 });
