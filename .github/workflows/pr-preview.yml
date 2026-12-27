@@ -3,6 +3,10 @@ name: Deploy PR Preview
 on:
   pull_request:
     types: [opened, synchronize, reopened, closed]
+    # Docs-only PRs deploy no preview, so nothing to clean up on close either
+    paths-ignore:
+      - '*.md'
+      - '**/*.md'
 
 permissions:
   contents: write
