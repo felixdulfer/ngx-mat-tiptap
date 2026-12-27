@@ -1,3 +1,14 @@
+## [0.9.2](https://github.com/felixdulfer/ngx-mat-tiptap/compare/v0.9.1...v0.9.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* **deps:** override vulnerable transitive deps (cross-spawn, basic-ftp, glob, minimatch) ([#44](https://github.com/felixdulfer/ngx-mat-tiptap/issues/44)) ([cf0b864](https://github.com/felixdulfer/ngx-mat-tiptap/commit/cf0b86470cb302111ff8837afec70b7efc66d893)), closes [#43](https://github.com/felixdulfer/ngx-mat-tiptap/issues/43)
+* **deps:** pin cross-spawn override to ^7.0.6 to fix Release workflow ([#52](https://github.com/felixdulfer/ngx-mat-tiptap/issues/52)) ([0175967](https://github.com/felixdulfer/ngx-mat-tiptap/commit/0175967a1c66f1082c6b1300dde7ec13df32a661))
+* **editor:** remove dead disabledInput input ([#48](https://github.com/felixdulfer/ngx-mat-tiptap/issues/48)) ([a50903c](https://github.com/felixdulfer/ngx-mat-tiptap/commit/a50903c7b8808361ad054b332fbc8a731d8a9110))
+* **lib:** deep-compare writeValue, reuse isTiptapContentEmpty, escape cssClass, wire onContainerClick ([#47](https://github.com/felixdulfer/ngx-mat-tiptap/issues/47)) ([1383248](https://github.com/felixdulfer/ngx-mat-tiptap/commit/1383248782f7a6ffd3e770c10402604758816b91))
+* **utils:** keep blank line between blocks in generateTextFromTiptap ([2ab1d84](https://github.com/felixdulfer/ngx-mat-tiptap/commit/2ab1d845b462a8337df7f9d89d24e95271e47c40))
+
 ## [0.9.1](https://github.com/felixdulfer/ngx-mat-tiptap/compare/v0.9.0...v0.9.1) (2026-11-27)
 
 
