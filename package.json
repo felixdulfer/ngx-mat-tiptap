@@ -78,7 +78,6 @@
     "jsdom": "^31.0.1",
     "ng-packagr": "^22.3.0",
     "prettier": "^3.10.2",
-    "puppeteer": "^25.19.0",
     "semantic-release": "^26.0.2",
     "ts-jest": "^29.4.15",
     "ts-node": "^10.9.2",
