@@ -74,7 +74,7 @@
     "jest-canvas-mock": "^2.5.8",
     "jest-environment-jsdom": "^30.5.2",
     "jest-environment-node": "^30.5.2",
-    "jest-preset-angular": "^17.0.3",
+    "jest-preset-angular": "^18.0.0",
     "jsdom": "^31.0.1",
     "ng-packagr": "^22.3.0",
     "prettier": "^3.10.2",
