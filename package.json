@@ -75,7 +75,7 @@
     "jest-environment-jsdom": "^30.5.2",
     "jest-environment-node": "^30.5.2",
     "jest-preset-angular": "^17.0.3",
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.3.0",
     "ng-packagr": "^22.3.0",
     "prettier": "^3.10.2",
     "puppeteer": "^25.19.0",
